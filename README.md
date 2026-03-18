@@ -1,57 +1,57 @@
-## AI Pose Trainer & 2D-to-3D Pose API
-
-This project contains two main components:
-1. A live Video/Webcam Pose Trainer stream (`app/main.py`)
-2. A single-image 2D-to-3D Pose Extraction API (`app/api.py`)
-
-### How to Setup the Environment
+## How to Run the Program
 
 1. Open the project folder in the terminal.
 
 2. Create a virtual environment.
-```bash
+
+```
 python -m venv venv
 ```
 
 3. Activate the virtual environment.
 
-**Windows:**
-```bash
+Windows:
+
+```
 venv\Scripts\activate
 ```
 
-**Linux / Mac:**
-```bash
+Linux / Mac:
+
+```
 source venv/bin/activate
 ```
 
 4. Install the required libraries.
-```bash
+
+```
 pip install -r requirements.txt
 ```
 
----
-
-### Option 1: Run the Live Pose Trainer
-The original application overlays pose tracking on a video or webcam feed.
-```bash
+5. Run the program
+```
 python app/main.py
 ```
 
 ---
 
-### Option 2: Run the 2D-to-3D FastAPI Service
-We have introduced a standalone image-processing API that extracts 3D Depth parameters (`x`, `y`, `z`) utilizing the MediaPipe engine.
+## 2D-to-3D Pose API (New Feature)
 
-1. Start the API Server:
+We have introduced a standalone image-processing API that extracts 3D Depth parameters (`x`, `y`, `z`) utilizing the MediaPipe engine from a single 2D image.
+
+### How to Run the API Service
+
+1. Make sure your virtual environment is activated and requirements are installed as shown above.
+
+2. Start the API Server:
 ```bash
 python -m uvicorn app.api:app --host 0.0.0.0 --port 8000
 ```
 
-2. Test the API:
+3. Test the API:
 You can visit the interactive Swagger Dashboard at `http://localhost:8000/docs` to manually upload images and inspect the 3D response.
 
-Alternatively, you can run the provided test script in a separate terminal:
+Alternatively, you can run the provided test script in a separate terminal (with the virtual environment activated):
 ```bash
 python test_api.py
 ```
