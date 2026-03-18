@@ -3,3 +3,6 @@ uvicorn
 opencv-python-headless
 mediapipe
 numpy
+python-multipart
+requests
+opencv-python
